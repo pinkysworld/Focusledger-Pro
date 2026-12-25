@@ -283,9 +283,9 @@
                 <h3 style="color: var(--green);">📱 Initial Setup</h3>
                 <ol>
                     <li><strong>Download Focusledger</strong> from Gumroad or the official Focusledger page</li>
-                    <li><strong>Grant permissions:</strong> Accessibility is required for Pro tracking; Screen Recording is optional for screenshots</li>
+                    <li><strong>Grant permissions (Pro only):</strong> Automatic app tracking needs Accessibility; Screen Recording is optional for screenshots. Lite does not track apps and needs neither</li>
                     <li><strong>Choose your preferences:</strong> Enable/disable features, set up excluded apps</li>
-                    <li><strong>Start tracking:</strong> Focusledger will automatically begin monitoring your productivity</li>
+                    <li><strong>Start:</strong> Pro begins tracking the active app; in Lite, start a focus session yourself</li>
                 </ol>
             </div>
             
@@ -304,12 +304,12 @@
             
             <ul class="faq-list">
                 <li class="faq-item">
-                    <div class="faq-question">Why does Focusledger need Accessibility permission?</div>
-                    <div class="faq-answer">Accessibility permission allows Focusledger to see which app is in the foreground and read window titles. This is essential for accurate time tracking. We NEVER log keystrokes or capture sensitive content - only app names and window titles.</div>
+                    <div class="faq-question">Why does Focusledger Pro need Accessibility permission?</div>
+                    <div class="faq-answer">Focusledger Pro uses it to see which app is in the foreground, which automatic time tracking needs. Window titles are optional; whether they are available depends on the permissions you grant. Titles can contain sensitive text, so exclude apps you do not want tracked. The content of your keystrokes is never recorded. Lite has no automatic tracking and does not need this permission.</div>
                 </li>
                 <li class="faq-item">
                     <div class="faq-question">Is my data uploaded to the cloud?</div>
-                    <div class="faq-answer">No! All your productivity data is stored locally on your Mac in an encrypted database. We have no servers that receive your data. Even AI analysis happens on-device using Apple Intelligence.</div>
+                    <div class="faq-answer">No! All your productivity data is stored locally on your Mac. If FileVault is turned on in macOS, it is encrypted on disk along with the rest of your drive. We have no servers that receive your data. Even AI analysis happens on-device using Apple Intelligence.</div>
                 </li>
                 <li class="faq-item">
                     <div class="faq-question">Can I exclude certain apps from tracking?</div>
@@ -340,7 +340,7 @@
             <h2 class="section-title" id="troubleshooting">Troubleshooting</h2>
             
             <div class="troubleshoot-card">
-                <h3>⚠️ Tracking Not Working</h3>
+                <h3>⚠️ Tracking Not Working (Pro)</h3>
                 <ol>
                     <li>Open <strong>System Settings → Privacy & Security → Accessibility</strong></li>
                     <li>Find Focusledger in the list and ensure it's <strong>enabled</strong></li>
@@ -351,7 +351,7 @@
             </div>
             
             <div class="troubleshoot-card">
-                <h3>⚠️ Screenshots Not Capturing</h3>
+                <h3>⚠️ Screenshots Not Capturing (Pro)</h3>
                 <ol>
                     <li>Open <strong>System Settings → Privacy & Security → Screen Recording</strong></li>
                     <li>Ensure Focusledger has <strong>screen recording permission</strong></li>
@@ -363,7 +363,7 @@
             <div class="troubleshoot-card">
                 <h3>⚠️ AI Insights Not Appearing</h3>
                 <ol>
-                    <li>AI features require <strong>macOS 26 or later</strong> with Apple Intelligence</li>
+                    <li>AI features require a Mac with <strong>Apple silicon</strong> and Apple Intelligence; the rest of the app works without them</li>
                     <li>Ensure Apple Intelligence is <strong>enabled</strong> in System Settings</li>
                     <li>You need at least <strong>3 days of tracking data</strong> for AI insights</li>
                     <li>AI analysis runs during <strong>idle periods</strong> to preserve performance</li>
@@ -386,10 +386,10 @@
                 <h3>Minimum Requirements</h3>
                 <ul class="req-list">
                     <li>macOS 26.0 or later</li>
-                    <li>Apple Silicon or Intel Mac</li>
+                    <li>A Mac that supports macOS 26 (Apple silicon, and the few Intel models Apple still supports)</li>
                     <li>4GB RAM (8GB recommended)</li>
                     <li>200MB free disk space</li>
-                    <li>Apple Intelligence enabled (for AI features)</li>
+                    <li>Optional AI features: Apple silicon with Apple Intelligence turned on</li>
                 </ul>
             </div>
 
@@ -407,7 +407,8 @@
 
     <footer>
         <div class="container">
-            <p>© 2026 Focusledger. All rights reserved. | <a href="index.html">Home</a> | <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a></p>
+            <p>© 2026 Michel Nguyen, Minh Nguyen Studios. All rights reserved. | <a href="index.html">Home</a> | <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a></p>
+            <p style="margin-top: 8px;">Apple, Mac, macOS and Apple Intelligence are trademarks of Apple Inc. Focusledger is not affiliated with or endorsed by Apple.</p>
         </div>
     <!-- Minh Nguyen Studios -->
 <div class="minh-studio" style="clear:both;margin:20px auto 0;text-align:center;font-size:13px;line-height:1.6">
