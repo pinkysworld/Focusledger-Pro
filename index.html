@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Focusledger Pro and Lite for macOS</title>
+  <meta property="og:image" content="https://minh.systems/Focusledger-Pro/assets/focusledger-icon.png">
   <meta name="description" content="Focusledger is a private macOS productivity tracker. Lite is free/PWYW for focus timer, goals, journal, and notes. Pro adds automatic activity tracking, timelines, screenshots, and analytics.">
   <meta property="og:title" content="Focusledger Pro and Lite for macOS">
   <meta property="og:description" content="Private, local-first productivity tracking for Mac. Lite is free/PWYW. Pro adds automatic timelines and analytics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://minh.systems/Focusledger-Pro/">
-  <meta property="og:image" content="https://minh.systems/Focusledger-Pro/assets/focusledger-pro-gumroad-cover.png">
   <link rel="canonical" href="https://minh.systems/Focusledger-Pro/">
   <style>
     :root {
@@ -99,7 +99,7 @@
     .facts { list-style: none; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 36px; margin: 34px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
     /* The covers carry their own title text on the left. Only the picture half is shown. */
     .shot { display: block; width: 100%; height: auto; object-fit: cover; object-position: 100% 50%; }
-    .hero .shot { aspect-ratio: 1 / 1.04; border-radius: 8px; }
+    .appicon { display: block; width: min(300px, 60%); height: auto; justify-self: center; border-radius: 22%; }
     section { padding: 88px 0; }
     .dark { color: var(--text); }
     .light { color: #111820; background: #f3f6f7; }
@@ -159,7 +159,7 @@
       .navlinks .button { margin-left: auto; }
       section { padding: 60px 0; }
       .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 44px 0 56px; }
-      .hero .shot { aspect-ratio: 4 / 3; }
+      .appicon { width: 128px; justify-self: start; order: -1; }
       .section-head { display: block; }
       .section-head p { margin-top: 14px; }
       .topics div, .pricing { grid-template-columns: minmax(0, 1fr); }
@@ -203,7 +203,7 @@
           <li>Apple Intelligence for AI features</li>
         </ul>
       </div>
-      <img class="shot" src="assets/focusledger-pro-gumroad-cover.png" width="1600" height="900" alt="Focusledger Pro cover showing timeline analytics">
+      <img class="appicon" src="assets/focusledger-icon.png" width="512" height="512" alt="Focusledger app icon">
     </section>
 
     <section class="wrap dark" id="features">
@@ -212,7 +212,7 @@
         <p>Focusledger is for people who want useful work analytics without sending their workday to a cloud dashboard.</p>
       </div>
       <dl class="topics">
-        <div><dt>Focus structure</dt><dd>Run focus sessions, use Pomodoro, keep quick notes, and turn daily work into a journal.</dd></div>
+        <div><dt>Focus structure</dt><dd>Run focus sessions with breaks, keep quick notes, and turn daily work into a journal.</dd></div>
         <div><dt>Local analytics</dt><dd>Review patterns, goals, streaks, and exported history from data stored on your Mac.</dd></div>
         <div><dt>Pro timeline</dt><dd>Automatic app tracking, optional screenshots, window-title context, and comparison views.</dd></div>
       </dl>
@@ -226,15 +226,14 @@
         </div>
         <div class="pricing">
           <article class="price-card">
-            <div class="crop"><img src="assets/focusledger-lite-gumroad-cover.png" alt="Focusledger Lite product cover"></div>
             <div class="price-body">
               <div class="price-row">
                 <h3>Focusledger Lite</h3>
                 <div class="price">$0+</div>
               </div>
-              <p>Best for manual focus planning, Pomodoro, goals, journals, notes, and trying the app.</p>
+              <p>Best for manual focus planning, goals, journals, notes, and trying the app.</p>
               <ul>
-                <li>Focus timer and Pomodoro sessions</li>
+                <li>Focus timer with work and break intervals</li>
                 <li>Goals, streaks, journal, and quick notes</li>
                 <li>Manual/focus-data insights where Apple Intelligence is available</li>
                 <li>Data export and local-first storage</li>
@@ -244,7 +243,6 @@
           </article>
 
           <article class="price-card pro">
-            <div class="crop"><img src="assets/focusledger-pro-gumroad-cover.png" alt="Focusledger Pro product cover"></div>
             <div class="price-body">
               <div class="price-row">
                 <h3>Focusledger Pro</h3>
@@ -275,7 +273,7 @@
             <tr><th>Feature</th><th>Lite</th><th>Pro</th></tr>
           </thead>
           <tbody>
-            <tr><td>Focus timer and Pomodoro</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>Focus timer with work and break intervals</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
             <tr><td>Goals, streaks, journal, notes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
             <tr><td>Data export</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
             <tr><td>Automatic activity tracking</td><td class="no">No</td><td class="yes">Yes</td></tr>
