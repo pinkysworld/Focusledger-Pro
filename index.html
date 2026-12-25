@@ -26,15 +26,13 @@
       --shadow: 0 24px 70px rgba(0,0,0,.35);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 66px; }
+    a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at 15% 0%, rgba(32,211,177,.18), transparent 28rem),
-        radial-gradient(circle at 90% 12%, rgba(98,167,255,.16), transparent 30rem),
-        linear-gradient(180deg, #090c0f 0%, #0e141a 44%, #f3f6f7 44%, #f3f6f7 100%);
+      background: var(--bg);
       line-height: 1.5;
     }
     a { color: inherit; }
@@ -44,8 +42,7 @@
       top: 0;
       z-index: 20;
       border-bottom: 1px solid var(--line);
-      background: rgba(10,13,16,.78);
-      backdrop-filter: blur(18px);
+      background: var(--bg);
     }
     nav {
       height: 66px;
@@ -56,7 +53,7 @@
     }
     .brand { font-weight: 760; letter-spacing: 0; text-decoration: none; }
     .navlinks { display: flex; align-items: center; gap: 18px; }
-    .navlinks a {
+    .navlinks a:not(.button) {
       color: var(--muted);
       text-decoration: none;
       font-size: 14px;
@@ -74,33 +71,21 @@
       font-weight: 750;
       white-space: nowrap;
     }
+    .navlinks .button { font-size: 14px; min-height: 40px; }
     .primary { background: var(--green); color: #041008; border-color: transparent; }
     .secondary { background: rgba(255,255,255,.08); color: var(--text); }
     .hero {
-      min-height: calc(100vh - 66px);
       display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 56px;
       align-items: center;
-      padding: 68px 0 56px;
+      padding: 72px 0 80px;
     }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #ccefe3;
-      background: rgba(36,200,106,.12);
-      border: 1px solid rgba(36,200,106,.28);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
+    .delivery { color: #9fe3c4; font-weight: 600; margin: 0 0 18px; }
     h1 {
-      font-size: clamp(48px, 8vw, 92px);
-      line-height: .94;
-      letter-spacing: 0;
+      font-size: clamp(44px, 6.4vw, 78px);
+      line-height: 1;
+      letter-spacing: -.035em;
       margin: 0 0 22px;
       max-width: 760px;
     }
@@ -111,86 +96,77 @@
       margin: 0 0 30px;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .facts { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 14px; }
-    .facts span { border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; background: rgba(255,255,255,.05); }
-    .cover-stack { display: grid; gap: 16px; }
-    .cover-stack img {
-      display: block;
-      width: 100%;
-      border-radius: 8px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,.16);
-    }
-    .cover-stack img:first-child { transform: translateX(16px); }
-    section { padding: 80px 0; }
+    .facts { list-style: none; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 36px; margin: 34px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+    /* The covers carry their own title text on the left. Only the picture half is shown. */
+    .shot { display: block; width: 100%; height: auto; object-fit: cover; object-position: 100% 50%; }
+    .hero .shot { aspect-ratio: 1 / 1.04; border-radius: 8px; }
+    section { padding: 88px 0; }
     .dark { color: var(--text); }
-    .light { color: #111820; }
+    .light { color: #111820; background: #f3f6f7; }
+    .light + .light { padding-top: 0; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
-    h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1; margin: 0; letter-spacing: 0; }
+    h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; margin: 0; letter-spacing: -.025em; }
     .section-head p { max-width: 520px; color: var(--muted); margin: 0; }
     .light .section-head p { color: #5e6d78; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 22px;
-      background: rgba(255,255,255,.055);
-    }
-    .card h3 { margin: 0 0 10px; font-size: 20px; }
-    .card p { margin: 0; color: var(--muted); }
-    .light .card {
-      background: #fff;
-      border-color: rgba(17,24,32,.1);
-      box-shadow: 0 12px 36px rgba(17,24,32,.08);
-    }
-    .light .card p { color: #5e6d78; }
-    .pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
-    .price-card {
-      background: #fff;
-      color: #101820;
-      border: 1px solid rgba(17,24,32,.12);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 18px 52px rgba(17,24,32,.1);
-    }
-    .price-card img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
-    .price-body { padding: 24px; }
+    .topics { margin: 0; border-top: 1px solid var(--line); }
+    .topics div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px 40px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .topics dt { font-size: 20px; font-weight: 700; }
+    .topics dd { margin: 0; color: var(--muted); font-size: 17px; }
+    .pricing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+    .price-card { display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(17,24,32,.14); border-radius: 8px; overflow: hidden; }
+    .crop { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+    .crop img { position: absolute; right: 0; top: 50%; width: 176%; max-width: none; transform: translateY(-50%); }
+    .price-card.pro { background: #0c1218; color: var(--text); border-color: #0c1218; }
+    .price-body { padding: 28px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+    .price-row { width: 100%; }
     .price-row { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 8px; }
     .price-row h3 { font-size: 30px; line-height: 1; margin: 0; }
-    .price { font-size: 28px; font-weight: 830; color: #0a1218; white-space: nowrap; }
-    .price-card p { color: #5d6a75; margin: 0 0 18px; }
-    ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
-    li { display: flex; gap: 9px; align-items: start; color: #34424d; }
-    li:before { content: "✓"; color: var(--green); font-weight: 900; }
+    .price { font-size: 28px; line-height: 1.07; font-weight: 700; color: #0a1218; white-space: nowrap; }
+    .price-card p { color: #55626d; margin: 0 0 18px; }
+    .price-body ul { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 10px; }
+    .price-body li { display: flex; gap: 9px; align-items: start; color: #34424d; }
+    .price-body li:before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 9px; border-radius: 2px; background: #1fa45a; }
+    .price-body .button { margin-top: auto; }
+    .price-card.pro .price { color: var(--text); }
+    .price-card.pro p { color: var(--muted); }
+    .price-card.pro li { color: #d5dee5; }
     .compare {
       width: 100%;
       border-collapse: collapse;
       background: #fff;
       color: #111820;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 18px 52px rgba(17,24,32,.08);
+      border: 1px solid rgba(17,24,32,.14);
     }
     th, td { padding: 15px 16px; border-bottom: 1px solid rgba(17,24,32,.08); text-align: left; }
     th { background: #eaf0f4; font-size: 14px; }
     td:not(:first-child), th:not(:first-child) { text-align: center; }
-    .yes { color: #148a45; font-weight: 900; }
-    .no { color: #9aa5ad; }
+    .yes { color: #0f7a3b; font-weight: 900; }
+    .no { color: #5f6c76; }
     .privacy-band {
       background: #0c1218;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    .footer { padding: 34px 0; color: #6b7782; font-size: 14px; }
+    .page-end { background: #f3f6f7; }
+    .minh-studio > a:first-child { display: table !important; margin: 0 auto; }
+    .footer { padding: 34px 0; color: #55616b; font-size: 14px; }
     @media (max-width: 860px) {
-      .navlinks a:not(.button) { display: none; }
-      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 48px; }
-      .cover-stack img:first-child { transform: none; }
+      html { scroll-padding-top: 12px; }
+      header { position: static; }
+      nav { height: auto; flex-wrap: wrap; gap: 4px 20px; padding: 14px 0 8px; }
+      .navlinks { width: 100%; }
+      .navlinks a:not(.button) { padding: 8px 0; }
+      .navlinks .button { margin-left: auto; }
+      section { padding: 60px 0; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 44px 0 56px; }
+      .hero .shot { aspect-ratio: 4 / 3; }
       .section-head { display: block; }
       .section-head p { margin-top: 14px; }
-      .grid, .pricing { grid-template-columns: 1fr; }
+      .topics div, .pricing { grid-template-columns: minmax(0, 1fr); }
       th, td { padding: 13px 10px; font-size: 14px; }
     }
+    @media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -213,24 +189,21 @@
   <main>
     <section class="hero wrap dark">
       <div>
-        <div class="eyebrow">Direct Mac download. No subscription.</div>
+        <p class="delivery">Direct Mac download. No subscription.</p>
         <h1>Focusledger Pro and Lite</h1>
         <p class="lead">A private macOS productivity companion. Lite gives you focus sessions, goals, notes, and journaling. Pro adds automatic app tracking, visual timelines, optional screenshots, and detailed analytics.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://michelpicker.gumroad.com/l/focusledger">Buy Pro for $19</a>
           <a class="button secondary" href="https://michelpicker.gumroad.com/l/focusledger-lite">Get Lite free/PWYW</a>
         </div>
-        <div class="facts">
-          <span>macOS 26.0+</span>
-          <span>Local-first data</span>
-          <span>Developer ID notarized app</span>
-          <span>Apple Intelligence for AI features</span>
-        </div>
+        <ul class="facts">
+          <li>macOS 26.0+</li>
+          <li>Local-first data</li>
+          <li>Developer ID notarized app</li>
+          <li>Apple Intelligence for AI features</li>
+        </ul>
       </div>
-      <div class="cover-stack" aria-label="Focusledger product covers">
-        <img src="assets/focusledger-pro-gumroad-cover.png" alt="Focusledger Pro cover showing timeline analytics">
-        <img src="assets/focusledger-lite-gumroad-cover.png" alt="Focusledger Lite cover showing focus timer and goals">
-      </div>
+      <img class="shot" src="assets/focusledger-pro-gumroad-cover.png" width="1600" height="900" alt="Focusledger Pro cover showing timeline analytics">
     </section>
 
     <section class="wrap dark" id="features">
@@ -238,20 +211,11 @@
         <h2>Private by design</h2>
         <p>Focusledger is for people who want useful work analytics without sending their workday to a cloud dashboard.</p>
       </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Focus structure</h3>
-          <p>Run focus sessions, use Pomodoro, keep quick notes, and turn daily work into a journal.</p>
-        </article>
-        <article class="card">
-          <h3>Local analytics</h3>
-          <p>Review patterns, goals, streaks, and exported history from data stored on your Mac.</p>
-        </article>
-        <article class="card">
-          <h3>Pro timeline</h3>
-          <p>Automatic app tracking, optional screenshots, window-title context, and comparison views.</p>
-        </article>
-      </div>
+      <dl class="topics">
+        <div><dt>Focus structure</dt><dd>Run focus sessions, use Pomodoro, keep quick notes, and turn daily work into a journal.</dd></div>
+        <div><dt>Local analytics</dt><dd>Review patterns, goals, streaks, and exported history from data stored on your Mac.</dd></div>
+        <div><dt>Pro timeline</dt><dd>Automatic app tracking, optional screenshots, window-title context, and comparison views.</dd></div>
+      </dl>
     </section>
 
     <section class="light" id="pricing">
@@ -262,7 +226,7 @@
         </div>
         <div class="pricing">
           <article class="price-card">
-            <img src="assets/focusledger-lite-gumroad-cover.png" alt="Focusledger Lite product cover">
+            <div class="crop"><img src="assets/focusledger-lite-gumroad-cover.png" alt="Focusledger Lite product cover"></div>
             <div class="price-body">
               <div class="price-row">
                 <h3>Focusledger Lite</h3>
@@ -279,8 +243,8 @@
             </div>
           </article>
 
-          <article class="price-card">
-            <img src="assets/focusledger-pro-gumroad-cover.png" alt="Focusledger Pro product cover">
+          <article class="price-card pro">
+            <div class="crop"><img src="assets/focusledger-pro-gumroad-cover.png" alt="Focusledger Pro product cover"></div>
             <div class="price-body">
               <div class="price-row">
                 <h3>Focusledger Pro</h3>
@@ -338,6 +302,7 @@
     </section>
   </main>
 
+  <div class="page-end">
   <footer class="footer wrap">
     <span>© 2026 Focusledger. Direct macOS builds by minh.systems.</span>
   <!-- Minh Nguyen Studios -->
@@ -346,5 +311,6 @@
 <a href="https://minh.systems/impressum/" style="color:inherit">Impressum</a> · <a href="https://minh.systems/datenschutz/" style="color:inherit">Datenschutz</a>
 </div>
 </footer>
+  </div>
 </body>
 </html>
